@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="EasyNote.Dialogs.CrashDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="EasyNote 遇到了问题"
+    PrimaryButtonText="复制日志并关闭"
+    SecondaryButtonText="关闭"
+    DefaultButton="Primary"
+    CornerRadius="8">
+
+    <ScrollViewer MaxHeight="480" Padding="0,8,0,0">
+        <StackPanel Spacing="16">
+            <InfoBar
+                x:Name="ErrorInfoBar"
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Error"
+                Title="未处理的异常"
+                Message="应用程序发生了意外错误，请将日志发送给开发者以帮助修复问题。" />
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        x:Name="ExceptionTypeText"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        x:Name="ExceptionMessageText"
+                        TextWrapping="Wrap"
+                        Style="{StaticResource BodyTextBlockStyle}" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Text="堆栈跟踪"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        x:Name="StackTraceText"
+                        FontFamily="Cascadia Code, Consolas"
+                        FontSize="12"
+                        TextWrapping="Wrap"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        MaxHeight="260" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

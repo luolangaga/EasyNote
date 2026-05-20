@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="EasyNote.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:EasyNote.Controls"
+    mc:Ignorable="d"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="EasyNote">
+            <TitleBar.IconSource>
+                <SymbolIconSource Symbol="Document" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <Grid x:Name="ContentGrid" Grid.Row="1" Padding="0" Visibility="Visible">
+            <Grid.Background>
+                <ImageBrush x:Name="ContentGridBackground" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Center" Opacity="0.3" />
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarCol" Width="260" MinWidth="160" />
+                <ColumnDefinition x:Name="Splitter1Col" Width="Auto" />
+                <ColumnDefinition x:Name="EditorCol" Width="*" MinWidth="200" />
+                <ColumnDefinition x:Name="Splitter2Col" Width="Auto" />
+                <ColumnDefinition x:Name="PreviewCol" Width="*" MinWidth="200" />
+            </Grid.ColumnDefinitions>
+
+            <Border
+                Grid.Column="0"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                BorderThickness="0,0,1,0">
+                <controls:NoteListControl
+                    x:Name="NoteList"
+                    Notes="{x:Bind ViewModel.Notes, Mode=OneWay}"
+                    SelectedNote="{x:Bind ViewModel.SelectedNote, Mode=TwoWay}"
+                    AddNoteCommand="{x:Bind ViewModel.CreateNoteCommand}"
+                    Folders="{x:Bind ViewModel.Folders, Mode=OneWay}"
+                    SelectedFolder="{x:Bind ViewModel.SelectedFolder, Mode=TwoWay}"
+                    AllTags="{x:Bind ViewModel.AllTags, Mode=OneWay}"
+                    SearchQuery="{x:Bind ViewModel.SearchQuery, Mode=TwoWay}"
+                    DoSearchCommand="{x:Bind ViewModel.DoSearchCommand}"
+                    TreeNodes="{x:Bind ViewModel.TreeNodes, Mode=OneWay}" />
+            </Border>
+
+            <controls:GridSplitter
+                Grid.Column="1"
+                Orientation="Vertical"
+                AutomationProperties.Name="调整侧边栏宽度" />
+
+            <Border
+                x:Name="EditorBorder"
+                Grid.Column="2"
+                Margin="8,8,4,8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        Grid.Row="0"
+                        Padding="12,6"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        CornerRadius="8,8,0,0"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <FontIcon Grid.Column="0" Glyph="&#xE70F;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="编辑" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                            <ToggleButton
+                                x:Name="BtnSyncScroll"
+                                Grid.Column="2"
+                                ToolTipService.ToolTip="同步滚动"
+                                AutomationProperties.Name="同步滚动"
+                                Click="OnSyncScrollToggle">
+                                <FontIcon Glyph="&#xE9D9;" FontSize="12" />
+                            </ToggleButton>
+
+                            <ToggleButton
+                                x:Name="BtnTogglePreview"
+                                Grid.Column="3"
+                                ToolTipService.ToolTip="切换预览"
+                                AutomationProperties.Name="切换预览面板"
+                                Click="OnTogglePreviewClick">
+                                <FontIcon Glyph="&#xE8A5;" FontSize="12" />
+                            </ToggleButton>
+                        </Grid>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Padding="4,2"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1">
+                        <CommandBar DefaultLabelPosition="Collapsed" OverflowButtonVisibility="Auto">
+                            <AppBarButton Click="OnInsertMarkdown" Tag="Bold" ToolTipService.ToolTip="加粗" Icon="Bold" />
+                            <AppBarButton Click="OnInsertMarkdown" Tag="Italic" ToolTipService.ToolTip="斜体" Icon="Italic" />
+                            <AppBarButton Click="OnInsertMarkdown" Tag="Strikethrough" ToolTipService.ToolTip="删除线">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE8DE;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarSeparator />
+                            <AppBarButton Label="标题" ToolTipService.ToolTip="标题">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE711;" FontSize="14" />
+                                </AppBarButton.Icon>
+                                <AppBarButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="一级标题" Click="OnInsertMarkdown" Tag="H1" />
+                                        <MenuFlyoutItem Text="二级标题" Click="OnInsertMarkdown" Tag="H2" />
+                                        <MenuFlyoutItem Text="三级标题" Click="OnInsertMarkdown" Tag="H3" />
+                                    </MenuFlyout>
+                                </AppBarButton.Flyout>
+                            </AppBarButton>
+                            <AppBarButton Label="列表" ToolTipService.ToolTip="列表">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE8FD;" FontSize="14" />
+                                </AppBarButton.Icon>
+                                <AppBarButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="无序列表" Click="OnInsertMarkdown" Tag="UnorderedList" />
+                                        <MenuFlyoutItem Text="有序列表" Click="OnInsertMarkdown" Tag="OrderedList" />
+                                    </MenuFlyout>
+                                </AppBarButton.Flyout>
+                            </AppBarButton>
+                            <AppBarSeparator />
+                            <AppBarButton Click="OnInsertMarkdown" Tag="Code" ToolTipService.ToolTip="行内代码">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE943;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarButton Click="OnInsertMarkdown" Tag="CodeBlock" ToolTipService.ToolTip="代码块">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE8AF;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarButton Click="OnInsertMarkdown" Tag="Quote" ToolTipService.ToolTip="引用">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE8BD;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarSeparator />
+                            <AppBarButton Label="插入" ToolTipService.ToolTip="插入">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                </AppBarButton.Icon>
+                                <AppBarButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="链接" Click="OnInsertMarkdown" Tag="Link" />
+                                        <MenuFlyoutItem Text="网络图片" Click="OnInsertMarkdown" Tag="Image" />
+                                        <MenuFlyoutItem Text="本地图片" Click="OnInsertLocalImage" Tag="LocalImage" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Text="表格" Click="OnInsertMarkdown" Tag="Table" />
+                                        <MenuFlyoutItem Text="分割线" Click="OnInsertMarkdown" Tag="Divider" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Text="流程图" Click="OnInsertDiagram" Tag="Flowchart" />
+                                        <MenuFlyoutItem Text="甘特图" Click="OnInsertDiagram" Tag="Gantt" />
+                                    </MenuFlyout>
+                                </AppBarButton.Flyout>
+                            </AppBarButton>
+                            <AppBarSeparator />
+                            <AppBarButton Click="OnImportFile" ToolTipService.ToolTip="导入 Markdown 文件">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xE8E5;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                            <AppBarButton Click="OnExport" ToolTipService.ToolTip="导出">
+                                <AppBarButton.Icon>
+                                    <FontIcon Glyph="&#xEDE1;" FontSize="14" />
+                                </AppBarButton.Icon>
+                            </AppBarButton>
+                        </CommandBar>
+                    </Border>
+
+                    <StackPanel
+                        x:Name="FindReplaceBar"
+                        Grid.Row="2"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Padding="8,6"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1"
+                        Visibility="Collapsed">
+                        <TextBox x:Name="FindBox" PlaceholderText="查找..." Width="160" KeyDown="OnFindBoxKeyDown" />
+                        <TextBox x:Name="ReplaceBox" PlaceholderText="替换..." Width="160" />
+                        <Button Content="查找" Click="OnFindClick" />
+                        <Button Content="替换" Click="OnReplaceClick" />
+                        <Button Content="全部替换" Click="OnReplaceAllClick" />
+                        <Button Click="OnCloseFindReplace" Padding="6,4" MinWidth="0">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" />
+                        </Button>
+                    </StackPanel>
+
+                    <TextBox
+                        x:Name="EditorTextBox"
+                        Grid.Row="3"
+                        Text="{x:Bind ViewModel.EditContent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        PlaceholderText="开始编写 Markdown..."
+                        BorderThickness="0"
+                        Background="Transparent"
+                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                        Padding="16,12"
+                        FontFamily="Cascadia Code, Consolas"
+                        FontSize="14"
+                        AllowDrop="True"
+                        DragOver="OnEditorDragOver"
+                        Drop="OnEditorDrop"
+                        AutomationProperties.Name="Markdown 编辑器" />
+
+                    <Border
+                        Grid.Row="4"
+                        Padding="12,4"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" x:Name="WordCountText" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" x:Name="CharCountText" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" x:Name="SortText" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <controls:GridSplitter
+                x:Name="Splitter2"
+                Grid.Column="3"
+                Orientation="Vertical"
+                AutomationProperties.Name="调整面板宽度" />
+
+            <Border
+                x:Name="PreviewBorder"
+                Grid.Column="4"
+                Margin="4,8,8,8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        Grid.Row="0"
+                        Padding="12,6"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        CornerRadius="8,8,0,0"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Grid.Column="0" Glyph="&#xE8A5;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="预览" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <ToggleButton
+                                x:Name="BtnToggleEditor"
+                                Grid.Column="2"
+                                ToolTipService.ToolTip="切换编辑器"
+                                AutomationProperties.Name="切换编辑器面板"
+                                Click="OnToggleEditorClick">
+                                <FontIcon Glyph="&#xE70F;" FontSize="12" />
+                            </ToggleButton>
+                        </Grid>
+                    </Border>
+
+                    <WebView2 x:Name="PreviewWebView" Grid.Row="1" DefaultBackgroundColor="Transparent" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border x:Name="SettingsOverlay" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Frame x:Name="SettingsFrame" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="EasyNote.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,24,32,32" Spacing="24" MaxWidth="800">
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Click="OnBackClick" ToolTipService.ToolTip="返回">
+                    <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                </Button>
+                <TextBlock Text="设置" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <Grid RowSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="关于" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+                        <FontIcon Glyph="&#xE7C3;" FontSize="28" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="EasyNote" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock x:Name="VersionText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="2" Text="轻量级 Markdown 便签应用，支持文件夹分组、实时预览与本地图片管理。" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="行为" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <ToggleSwitch x:Name="MinimizeToTrayToggle" Header="关闭时最小化到托盘"
+                                  OffContent="关闭时退出" OnContent="关闭时最小化到托盘"
+                                  Toggled="OnMinimizeToTrayToggled" />
+
+                    <ToggleSwitch x:Name="AutoStartToggle" Header="开机自启动"
+                                  OffContent="关闭" OnContent="开启"
+                                  Toggled="OnAutoStartToggled" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="主题" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="应用主题" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="AppThemeCombo" HorizontalAlignment="Stretch" SelectionChanged="OnAppThemeChanged">
+                            <ComboBoxItem Content="跟随系统" Tag="0" />
+                            <ComboBoxItem Content="浅色" Tag="1" />
+                            <ComboBoxItem Content="深色" Tag="2" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Markdown 渲染风格" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="MdStyleCombo" HorizontalAlignment="Stretch" SelectionChanged="OnMdStyleChanged">
+                            <ComboBoxItem Content="GitHub" Tag="GitHub" />
+                            <ComboBoxItem Content="小清新" Tag="Fresh" />
+                            <ComboBoxItem Content="经典" Tag="Classic" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="主窗口背景图片" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="MainWindowBgBox" IsReadOnly="True" PlaceholderText="未设置" />
+                            <Button Grid.Column="1" Content="选择" Click="OnPickMainWindowBg" MinWidth="60" />
+                            <Button Grid.Column="2" Content="清除" Click="OnClearMainWindowBg" MinWidth="60" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="快捷便签背景图片" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="QuickNoteBgBox" IsReadOnly="True" PlaceholderText="未设置" />
+                            <Button Grid.Column="1" Content="选择" Click="OnPickQuickNoteBg" MinWidth="60" />
+                            <Button Grid.Column="2" Content="清除" Click="OnClearQuickNoteBg" MinWidth="60" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="快捷便签" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="笔记排序" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="SortModeCombo" HorizontalAlignment="Stretch" SelectionChanged="OnSortModeChanged">
+                            <ComboBoxItem Content="更新时间" Tag="UpdatedTime" />
+                            <ComboBoxItem Content="创建时间" Tag="CreatedTime" />
+                            <ComboBoxItem Content="标题" Tag="Title" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="关闭快捷便签时" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="QuickNoteSaveModeCombo" HorizontalAlignment="Stretch" SelectionChanged="OnQuickNoteSaveModeChanged">
+                            <ComboBoxItem Content="每次询问" Tag="Ask" />
+                            <ComboBoxItem Content="保存到指定分组" Tag="SaveToDefault" />
+                            <ComboBoxItem Content="不保存" Tag="Discard" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel x:Name="DefaultFolderPanel" Spacing="4" Visibility="Collapsed">
+                        <TextBlock Text="默认保存分组" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ComboBox x:Name="DefaultFolderCombo" HorizontalAlignment="Stretch" SelectionChanged="OnDefaultFolderChanged" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="快捷键" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="HotKeyBox" IsReadOnly="True" HorizontalAlignment="Stretch"
+                                     PlaceholderText="点击录制按钮设置快捷键"
+                                     GotFocus="OnHotKeyBoxFocus" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                <Button x:Name="RecordHotKeyButton" Content="录制" Click="OnRecordHotKey" MinWidth="60" />
+                                <Button x:Name="ResetHotKeyButton" Content="重置" Click="OnResetHotKey" MinWidth="60" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="窗口大小" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="宽度" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <TextBox x:Name="QuickNoteWidthBox" InputScope="Number" PlaceholderText="400" TextChanged="OnQuickNoteSizeChanged" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Text="高度" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <TextBox x:Name="QuickNoteHeightBox" InputScope="Number" PlaceholderText="500" TextChanged="OnQuickNoteSizeChanged" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="数据存储" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <Grid Grid.Row="1" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="路径" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBox Grid.Column="1" x:Name="StoragePathText" IsReadOnly="True" Text="" />
+                        <Button Grid.Column="2" Content="打开" Click="OnOpenStorageFolder" />
+                    </Grid>
+
+<StackPanel Grid.Row="2" Spacing="4">
+                         <StackPanel Orientation="Horizontal" Spacing="8">
+                             <FontIcon Glyph="&#xE8B7;" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                             <TextBlock x:Name="FolderCountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                         </StackPanel>
+                         <StackPanel Orientation="Horizontal" Spacing="8">
+                             <FontIcon Glyph="&#xE7C3;" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                             <TextBlock x:Name="NoteCountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                         </StackPanel>
+                         <StackPanel Orientation="Horizontal" Spacing="8">
+                             <FontIcon Glyph="&#xE8DA;" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                             <TextBlock x:Name="ImageCountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                         </StackPanel>
+                         <StackPanel Orientation="Horizontal" Spacing="8">
+                             <FontIcon Glyph="&#xE74D;" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                             <TextBlock x:Name="TrashCountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                         </StackPanel>
+                         <Button x:Name="TrashButton" Content="管理回收站" Click="OnManageTrash" />
+                     </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="开源组件" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <StackPanel Spacing="8" x:Name="DependenciesPanel" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="开源许可" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12">
+                        本应用基于以下开源项目构建，感谢所有开源社区的贡献者。
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorTertiaryBrush}" FontSize="11" FontStyle="Italic">
+                        CommunityToolkit.Mvvm — MIT License&#x0a;
+                        Markdig — BSD-2-Clause License&#x0a;
+                        Microsoft.Extensions.DependencyInjection — MIT License&#x0a;
+                        Microsoft.WindowsAppSDK — MIT License&#x0a;
+                        Microsoft.Windows.SDK.BuildTools — MIT License&#x0a;
+                        WebView2 — Microsoft Software License
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "EasyNotePowerToyExtension (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "EasyNotePowerToyExtension (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

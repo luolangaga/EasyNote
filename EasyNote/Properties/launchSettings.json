@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "EasyNote (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "EasyNote (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

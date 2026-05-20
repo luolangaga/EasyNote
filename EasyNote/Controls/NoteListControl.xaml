@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="EasyNote.Controls.NoteListControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:EasyNote.Models"
+    xmlns:local="using:EasyNote.Controls">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="FolderNodeTemplate">
+            <StackPanel Margin="0,6,0,2">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE8B7;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Content.Name}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                </StackPanel>
+                <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,4,0,0" Opacity="0.5" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NoteNodeTemplate">
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,1,0,1">
+                <FontIcon Glyph="&#xE7C3;" FontSize="14" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Content.Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxLines="1" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="PinnedNoteNodeTemplate">
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,1,0,1">
+                <FontIcon Glyph="&#xE718;" FontSize="12" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                <FontIcon Glyph="&#xE7C3;" FontSize="14" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Content.Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxLines="1" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <local:TreeNodeTemplateSelector
+            x:Key="TreeNodeTemplateSelector"
+            FolderTemplate="{StaticResource FolderNodeTemplate}"
+            NoteTemplate="{StaticResource NoteNodeTemplate}"
+            PinnedNoteTemplate="{StaticResource PinnedNoteNodeTemplate}" />
+    </UserControl.Resources>
+
+    <Grid RowSpacing="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <AutoSuggestBox
+            x:Name="SearchBox"
+            Grid.Row="0"
+            PlaceholderText="搜索笔记..."
+            QueryIcon="Find"
+            QuerySubmitted="OnSearchQuerySubmitted"
+            TextChanged="OnSearchTextChanged" />
+
+        <ItemsControl
+            x:Name="TagsPanel"
+            Grid.Row="1"
+            Padding="4,0,4,4">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="4" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+        <TreeView
+            x:Name="NoteTree"
+            Grid.Row="2"
+            CanDragItems="True"
+            CanReorderItems="True"
+            AllowDrop="True"
+            SelectionMode="Single"
+            ItemTemplateSelector="{StaticResource TreeNodeTemplateSelector}"
+            DragItemsStarting="OnTreeDragItemsStarting"
+            DragItemsCompleted="OnTreeDragItemsCompleted"
+            ItemInvoked="OnNoteTreeItemInvoked">
+            <TreeView.ItemContainerStyle>
+                <Style TargetType="TreeViewItem">
+                    <Setter Property="Padding" Value="4,2" />
+                </Style>
+            </TreeView.ItemContainerStyle>
+        </TreeView>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="4" Padding="4">
+            <Button Content="新建笔记" Click="OnAddNoteClick" />
+            <Button Content="新建分组" Click="OnAddFolderClick" />
+            <Button Content="设置" Click="OnSettingsClick" />
+        </StackPanel>
+    </Grid>
+</UserControl>

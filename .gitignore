@@ -1,0 +1,44 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.vspscc
+*.vssscc
+
+## Rider
+.idea/
+
+## VS Code
+.vscode/
+
+## NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+## MSIX
+*.msix
+*.appx
+*.appxbundle
+*.msixbundle
+AppPackages/
+
+## .NET
+*.dll
+*.pdb
+*.exe
+
+## Runtime artifacts
+run_error.txt
+run_output.txt
+
+## OS
+Thumbs.db
+.DS_Store
